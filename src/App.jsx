@@ -459,48 +459,48 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans transition-all duration-300">
       {/* Top Navbar */}
-      <header className="glassmorphism sticky top-0 z-50 px-6 py-4 flex items-center justify-between border-b border-slate-800">
-        <div className="flex items-center gap-3">
-          <div className="bg-red-500/20 text-red-500 p-2.5 rounded-xl border border-red-500/30 animate-pulse">
-            <Shield className="w-6 h-6" />
+      <header className="glassmorphism sticky top-0 z-50 px-4 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="bg-red-500/20 text-red-500 p-2 sm:p-2.5 rounded-xl border border-red-500/30 animate-pulse shrink-0">
+            <Shield className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
           </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent m-0 p-0 leading-none">
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent m-0 p-0 leading-none">
               AwasKantuk AI
             </h1>
-            <p className="text-xs text-slate-400 mt-1">Dashboard Pemantauan Kantuk & Keselamatan</p>
+            <p className="text-3xs sm:text-xs text-slate-400 mt-1 truncate">Dashboard Pemantauan Kantuk & Keselamatan</p>
           </div>
         </div>
 
         {/* Mode Switcher */}
-        <div className="flex bg-slate-900 border border-slate-800 rounded-xl p-1">
+        <div className="flex bg-slate-900 border border-slate-800 rounded-xl p-1 w-full md:w-auto justify-center shrink-0">
           <button
             onClick={() => setCurrentMode("driver")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
+            className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${
               currentMode === "driver"
                 ? "bg-slate-800 text-white shadow-md shadow-black/40 border border-slate-700"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Activity className="w-4 h-4 text-emerald-500" />
+            <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500" />
             Mode Pengemudi
           </button>
           <button
             onClick={() => setCurrentMode("admin")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
+            className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${
               currentMode === "admin"
                 ? "bg-slate-800 text-white shadow-md shadow-black/40 border border-slate-700"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <LayoutDashboard className="w-4 h-4 text-purple-500" />
+            <LayoutDashboard className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-500" />
             Admin Panel
           </button>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto">
         
         {/* =======================================================
             DRIVER MODE
@@ -509,54 +509,54 @@ function App() {
           <div className="space-y-6 animate-fadeIn">
             {!isLoggedIn ? (
               // Login Screen
-              <div className="max-w-md mx-auto my-12 glassmorphism p-8 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden">
+              <div className="max-w-md mx-auto my-4 sm:my-12 glassmorphism p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden bg-slate-950">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl"></div>
                 
-                <div className="flex flex-col items-center text-center mb-8">
-                  <div className="bg-emerald-500/10 text-emerald-400 p-4 rounded-full border border-emerald-500/20 mb-4">
-                    <Activity className="w-10 h-10" />
+                <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+                  <div className="bg-emerald-500/10 text-emerald-400 p-3 sm:p-4 rounded-full border border-emerald-500/20 mb-3 sm:mb-4">
+                    <Activity className="w-8 h-8 sm:w-10 sm:h-10" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white mb-2">Login Pengemudi</h2>
-                  <p className="text-sm text-slate-400 max-w-xs">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Login Pengemudi</h2>
+                  <p className="text-xs sm:text-sm text-slate-400 max-w-xs">
                     Masukan detail kendaraan dan nama Anda untuk mengaktifkan AI Monitoring System.
                   </p>
                 </div>
 
-                <form onSubmit={handleLogin} className="space-y-5">
+                <form onSubmit={handleLogin} className="space-y-4 sm:space-y-5">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nama Lengkap</label>
+                    <label className="block text-3xs sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nama Lengkap</label>
                     <div className="relative">
-                      <User className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500" />
+                      <User className="absolute left-3.5 top-3.5 w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-500" />
                       <input
                         type="text"
                         required
                         placeholder="Contoh: Budi Santoso"
                         value={driverName}
                         onChange={(e) => setDriverName(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-600"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 sm:py-3 pl-10 sm:pl-11 pr-4 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-655"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nomor Polisi / Identitas Kendaraan</label>
+                    <label className="block text-3xs sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nomor Polisi / Identitas Kendaraan</label>
                     <div className="relative">
-                      <Truck className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500" />
+                      <Truck className="absolute left-3.5 top-3.5 w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-500" />
                       <input
                         type="text"
                         required
                         placeholder="Contoh: B 1234 CD (Truk Logistik)"
                         value={vehiclePlate}
                         onChange={(e) => setVehiclePlate(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-600"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 sm:py-3 pl-10 sm:pl-11 pr-4 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder:text-slate-655"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 flex items-center justify-center gap-2 mt-2"
+                    className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold py-3 sm:py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 flex items-center justify-center gap-2 mt-2 text-xs sm:text-sm"
                   >
                     Mulai Monitoring
                   </button>
@@ -567,7 +567,7 @@ function App() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                 
                 {/* Left Panel: Profile and Controls */}
-                <div className="lg:col-span-1 space-y-6">
+                <div className="lg:col-span-1 space-y-6 order-2 lg:order-1">
                   {/* Driver Profile */}
                   <div className="glassmorphism p-6 rounded-2xl border border-slate-800">
                     <div className="flex items-center gap-4 mb-5">
@@ -672,7 +672,7 @@ function App() {
                 </div>
 
                 {/* Right Panel: Live Feed Webcam View */}
-                <div className="lg:col-span-2 space-y-6">
+                <div className="lg:col-span-2 space-y-6 order-1 lg:order-2">
                   
                   {/* Drowsiness Banner Alert */}
                   {isStreaming && (
@@ -755,16 +755,16 @@ function App() {
           <div className="space-y-6 animate-fadeIn">
             {!isAdminLoggedIn ? (
               // Admin Login Screen
-              <div className="max-w-md mx-auto my-12 glassmorphism p-8 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden">
+              <div className="max-w-md mx-auto my-4 sm:my-12 glassmorphism p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden bg-slate-950">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl"></div>
                 
-                <div className="flex flex-col items-center text-center mb-8">
-                  <div className="bg-purple-500/10 text-purple-400 p-4 rounded-full border border-purple-500/20 mb-4">
-                    <Shield className="w-10 h-10 animate-pulse" />
+                <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+                  <div className="bg-purple-500/10 text-purple-400 p-3 sm:p-4 rounded-full border border-purple-500/20 mb-3 sm:mb-4">
+                    <Shield className="w-8 h-8 sm:w-10 sm:h-10 animate-pulse" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white mb-2">Admin Portal</h2>
-                  <p className="text-sm text-slate-400 max-w-xs">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Admin Portal</h2>
+                  <p className="text-xs sm:text-sm text-slate-400 max-w-xs">
                     Masukan detail login Administrator untuk memantau aktivitas pengemudi dan analitik YOLO.
                   </p>
                 </div>
@@ -882,36 +882,36 @@ function App() {
             {/* Content Tabs (Overview, Logs, Driver Profiles) */}
             <div className="glassmorphism rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
               
-              <div className="flex border-b border-slate-800 bg-slate-900/50 px-6 py-2">
+              <div className="flex overflow-x-auto scrollbar-none border-b border-slate-800 bg-slate-900/50 px-4 sm:px-6 whitespace-nowrap">
                 <button
                   onClick={() => setAdminTab("overview")}
-                  className={`px-4 py-3 text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+                  className={`px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 shrink-0 ${
                     adminTab === "overview" 
                       ? "border-emerald-500 text-white" 
                       : "border-transparent text-slate-400 hover:text-white"
                   }`}
                 >
-                  <Compass className="w-4 h-4" /> Live Tracking & Alerts
+                  <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Live Tracking & Alerts
                 </button>
                 <button
                   onClick={() => setAdminTab("logs")}
-                  className={`px-4 py-3 text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+                  className={`px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 shrink-0 ${
                     adminTab === "logs" 
                       ? "border-emerald-500 text-white" 
                       : "border-transparent text-slate-400 hover:text-white"
                   }`}
                 >
-                  <History className="w-4 h-4" /> Riwayat Log Deteksi
+                  <History className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Riwayat Log Deteksi
                 </button>
                 <button
                   onClick={() => setAdminTab("drivers")}
-                  className={`px-4 py-3 text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+                  className={`px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 shrink-0 ${
                     adminTab === "drivers" 
                       ? "border-emerald-500 text-white" 
                       : "border-transparent text-slate-400 hover:text-white"
                   }`}
                 >
-                  <Users className="w-4 h-4" /> Performa Pengemudi
+                  <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Performa Pengemudi
                 </button>
               </div>
 
