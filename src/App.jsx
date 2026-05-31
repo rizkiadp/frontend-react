@@ -149,8 +149,8 @@ function App() {
       fetchAdminStatsAndLogs();
       fetchActiveStreams();
 
-      // Fast poll for live video feed (100ms -> 10 FPS)
-      fastPollInterval = setInterval(fetchActiveStreams, 100);
+      // Fast poll for live video feed (300ms -> ~3.3 FPS)
+      fastPollInterval = setInterval(fetchActiveStreams, 300);
 
       // Slow poll for heavy stats, logs and driver performa (5 seconds)
       slowPollInterval = setInterval(fetchAdminStatsAndLogs, 5000);
@@ -303,8 +303,8 @@ function App() {
       const captureLoop = async () => {
         if (!streamRef.current) return; // stopped
         await captureAndDetect();
-        // Wait 100ms between requests to avoid overloading but keep it fresh
-        detectIntervalRef.current = setTimeout(captureLoop, 100);
+        // Wait 150ms between requests to avoid overloading but keep it fresh
+        detectIntervalRef.current = setTimeout(captureLoop, 150);
       };
       
       detectIntervalRef.current = setTimeout(captureLoop, 500);
