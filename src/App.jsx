@@ -965,29 +965,6 @@ function App() {
                                     className="w-full h-full object-cover"
                                   />
                                 </div>
-
-                                {/* Live Trip Map of Active Driver */}
-                                <div className="mt-3 w-full h-28 rounded-lg overflow-hidden border border-slate-250 shadow-2xs">
-                                  <iframe
-                                    title={`Live Trip Map - ${stream.driver_name}`}
-                                    width="100%"
-                                    height="100%"
-                                    frameBorder="0"
-                                    style={{ border: 0 }}
-                                    src={`https://maps.google.com/maps?q=${stream.latitude},${stream.longitude}&z=14&output=embed`}
-                                  ></iframe>
-                                </div>
-                                <div className="mt-2 flex justify-between items-center text-3xs text-slate-500 font-mono">
-                                  <span>Posisi: {stream.latitude?.toFixed(5)}, {stream.longitude?.toFixed(5)}</span>
-                                  <a 
-                                    href={`https://www.google.com/maps?q=${stream.latitude},${stream.longitude}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-emerald-400 hover:text-emerald-300 font-bold"
-                                  >
-                                    Buka Maps &rarr;
-                                  </a>
-                                </div>
                               </div>
                             ))
                           )}
